@@ -120,9 +120,126 @@
 <main id="main">
 
   <section class="hero" id="top">
-    <figure class="hero__media">
-      <img src="/hero-tls.webp" width="1600" height="1200" fetchpriority="high"
-           alt="抽象示意：细线构成的挂锁与证书链浮在深色背景上，其中一个节点亮着青绿色光点">
+    <figure class="hero__media" aria-hidden="true">
+      <svg class="hero-art" viewBox="0 0 820 620" fill="none" role="img" aria-labelledby="hero-art-title" preserveAspectRatio="xMidYMid meet">
+        <title id="hero-art-title">抽象示意：一张证书卡片浮在轨道环之间，卡片上有域名、有效期和印章，挂锁节点连着证书链</title>
+        <defs>
+          <linearGradient id="haAccent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color:var(--accent)"/>
+            <stop offset="1" style="stop-color:color-mix(in oklab, var(--accent) 62%, var(--text))"/>
+          </linearGradient>
+          <radialGradient id="haGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:0.16"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
+          <linearGradient id="haSheen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color:#ffffff;stop-opacity:0.10"/>
+            <stop offset="0.45" style="stop-color:#ffffff;stop-opacity:0"/>
+          </linearGradient>
+        </defs>
+
+        <circle cx="470" cy="305" r="250" fill="url(#haGlow)"/>
+        <circle class="art-ring" cx="470" cy="305" r="205"/>
+        <circle class="art-ring-dash" cx="470" cy="305" r="158"/>
+        <ellipse class="art-orbit" cx="470" cy="315" rx="305" ry="118" transform="rotate(-16 470 315)"/>
+
+        <!-- 轨道节点 -->
+        <circle class="art-node" cx="205" cy="205" r="5"/>
+        <circle class="art-node-accent" cx="700" cy="205" r="6"/>
+        <circle class="art-node" cx="735" cy="395" r="5"/>
+        <circle class="art-node-accent" cx="235" cy="445" r="5"/>
+        <path class="art-plus" d="M150 300h14M157 293v14"/>
+        <path class="art-plus" d="M680 320h12M686 314v12"/>
+
+        <!-- 左侧小芯片：CA 节点 -->
+        <path class="art-link" d="M168 150c34-14 62-6 92 12"/>
+        <g transform="rotate(-5 118 138)">
+          <rect class="art-chip" x="58" y="108" width="122" height="60" rx="12"/>
+          <circle class="art-chip-dot-accent" cx="82" cy="138" r="6"/>
+          <rect class="art-bar" x="98" y="128" width="58" height="8" rx="4"/>
+          <rect class="art-bar-faint" x="82" y="148" width="78" height="7" rx="3.5"/>
+        </g>
+        <circle class="art-node-accent" cx="262" cy="164" r="5"/>
+
+        <!-- 右侧小芯片：服务器节点 -->
+        <path class="art-link" d="M612 438c38 12 68 28 92 54"/>
+        <g transform="rotate(4 708 520)">
+          <rect class="art-chip" x="648" y="492" width="122" height="58" rx="12"/>
+          <rect class="art-bar" x="672" y="510" width="66" height="8" rx="4"/>
+          <rect class="art-bar-faint" x="672" y="528" width="46" height="7" rx="3.5"/>
+          <circle class="art-chip-dot" cx="758" cy="521" r="5"/>
+        </g>
+
+        <!-- 背后两张卡片 -->
+        <g transform="rotate(-7 470 305)"><rect class="art-card-back" x="300" y="108" width="340" height="400" rx="18"/></g>
+        <g transform="rotate(5 470 305)"><rect class="art-card-back2" x="295" y="98" width="340" height="400" rx="18"/></g>
+
+        <!-- 主证书卡 -->
+        <g>
+          <rect class="art-card" x="255" y="82" width="360" height="442" rx="20"/>
+          <rect x="255" y="82" width="360" height="442" rx="20" fill="url(#haSheen)"/>
+          <rect class="art-card-inner" x="269" y="96" width="332" height="414" rx="14"/>
+
+          <circle class="art-badge" cx="306" cy="137" r="21"/>
+          <g class="art-lock-accent">
+            <path d="M300.5 137v-3.6a5.5 5.5 0 0 1 11 0V137"/>
+            <rect x="297" y="137" width="18" height="13" rx="3"/>
+            <circle cx="306" cy="143.5" r="1.8" fill="var(--accent)" stroke="none"/>
+          </g>
+          <rect class="art-bar-strong" x="340" y="126" width="126" height="10" rx="5"/>
+          <rect class="art-bar" x="340" y="145" width="82" height="8" rx="4"/>
+
+          <rect class="art-pill" x="498" y="121" width="89" height="27" rx="13.5"/>
+          <circle class="art-dot-accent" cx="517" cy="134.5" r="4"/>
+          <rect class="art-bar" x="528" y="130.5" width="42" height="8" rx="4"/>
+
+          <line class="art-divider" x1="286" y1="172" x2="584" y2="172"/>
+
+          <rect class="art-bar" x="286" y="190" width="72" height="8" rx="4"/>
+          <rect class="art-field" x="286" y="208" width="298" height="45" rx="11"/>
+          <g class="art-lock-accent">
+            <path d="M306 234v-3a4.5 4.5 0 0 1 9 0v3"/>
+            <rect x="303" y="234" width="15" height="11" rx="2.5"/>
+          </g>
+          <text class="art-mono" x="330" y="238" font-size="17">example.com</text>
+          <circle class="art-dot-accent" cx="560" cy="230.5" r="4.5"/>
+
+          <g>
+            <rect class="art-bar" x="286" y="286" width="92" height="8" rx="4"/>
+            <rect class="art-bar-strong" x="454" y="284" width="104" height="10" rx="5"/>
+            <circle class="art-check-dot" cx="575" cy="289" r="8"/>
+            <path class="art-check" d="M571.5 289l2.6 2.6 4.4-4.8"/>
+          </g>
+          <g>
+            <rect class="art-bar" x="286" y="326" width="72" height="8" rx="4"/>
+            <rect class="art-bar-strong" x="478" y="324" width="80" height="10" rx="5"/>
+            <circle class="art-check-dot" cx="575" cy="329" r="8"/>
+            <path class="art-check" d="M571.5 329l2.6 2.6 4.4-4.8"/>
+          </g>
+          <g>
+            <rect class="art-bar" x="286" y="366" width="104" height="8" rx="4"/>
+            <rect class="art-bar-strong" x="442" y="364" width="116" height="10" rx="5"/>
+            <circle class="art-check-dot" cx="575" cy="369" r="8"/>
+            <path class="art-check" d="M571.5 369l2.6 2.6 4.4-4.8"/>
+          </g>
+
+          <rect class="art-bar" x="286" y="410" width="88" height="8" rx="4"/>
+          <rect class="art-track" x="286" y="426" width="298" height="8" rx="4"/>
+          <rect x="286" y="426" width="238" height="8" rx="4" fill="url(#haAccent)"/>
+          <circle class="art-dot-accent" cx="524" cy="430" r="5"/>
+
+          <path class="art-sign" d="M286 486c22-18 40 8 62-6 16-10 30 4 48-2 14-5 26 6 42 0"/>
+          <rect class="art-bar-faint" x="286" y="496" width="96" height="7" rx="3.5"/>
+
+          <g transform="translate(542 468)">
+            <path class="art-ribbon" d="M-14 14l-9 30 16-8 7 12 6-28z"/>
+            <path class="art-ribbon" d="M14 14l10 28-16-7-6 11-4-27z"/>
+            <circle r="31" fill="url(#haAccent)"/>
+            <circle class="art-seal-inner" r="22"/>
+            <path class="art-seal-check" d="M-11 1l8 8 16-18"/>
+          </g>
+        </g>
+      </svg>
     </figure>
     <div class="shell hero__inner">
       <p class="eyebrow reveal" style="--d:0">EFF 加密整个互联网计划的一部分</p>
@@ -292,8 +409,120 @@
   </section>
 
   <section class="band">
-    <img class="band__media" src="/band-renewal.webp" width="2200" height="942" loading="lazy" decoding="async"
-         alt="抽象示意：一条贯穿服务器群的时间线上，等距分布着多个证书续期检查点">
+    <figure class="band__media" aria-hidden="true">
+      <svg class="band-art" viewBox="0 0 1200 470" fill="none" role="img" aria-labelledby="band-art-title" preserveAspectRatio="xMidYMid meet">
+        <title id="band-art-title">抽象示意：服务器与周期续期的时间线，每 60 天一个续期节点，终点汇入 HTTPS 证书</title>
+        <defs>
+          <linearGradient id="baAccent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:0.35"/>
+            <stop offset="0.55" style="stop-color:var(--accent)"/>
+            <stop offset="1" style="stop-color:color-mix(in oklab, var(--accent) 72%, var(--text))"/>
+          </linearGradient>
+          <radialGradient id="baGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:0.14"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
+        </defs>
+
+        <circle cx="880" cy="235" r="240" fill="url(#baGlow)"/>
+        <circle class="art-ring" cx="880" cy="235" r="196"/>
+        <circle class="art-ring-dash" cx="880" cy="235" r="148"/>
+
+        <!-- 中线时间轴 -->
+        <path class="art-timeline" d="M40 268 H610"/>
+        <path class="art-timeline-accent" d="M40 268 H610"/>
+
+        <!-- 下方回路：日历钩子 -->
+        <path class="art-circuit" d="M610 268H700c42 0 62 26 62 64"/>
+        <rect class="art-cal" x="742" y="320" width="34" height="34" rx="8"/>
+        <path class="art-cal" d="M750 318v-7M768 318v-7M744 334h30" stroke-linecap="round"/>
+        <path class="art-circuit" d="M776 337h96c30 0 48-12 64-34"/>
+
+        <!-- 上方回路：自动续期钩子 -->
+        <path class="art-circuit" d="M610 268H700c42 0 62-26 62-64"/>
+        <path class="art-circuit" d="M762 204h150c30 0 48 12 64 30"/>
+
+        <!-- 服务器 ×4 -->
+        <g class="art-server">
+          <rect x="52" y="106" width="108" height="184" rx="14"/>
+          <rect class="art-bar-fill" x="72" y="130" width="68" height="10" rx="5"/>
+          <circle class="art-dot-accent" cx="76" cy="168" r="4.5"/>
+          <rect class="art-bar-fill" x="88" y="164" width="42" height="8" rx="4"/>
+          <rect class="art-inner-fill" x="72" y="196" width="68" height="42" rx="8"/>
+          <rect class="art-inner-fill" x="72" y="250" width="68" height="10" rx="5"/>
+          <rect x="52" y="106" width="108" height="184" rx="14"/>
+        </g>
+        <g class="art-server">
+          <rect x="192" y="106" width="108" height="184" rx="14"/>
+          <rect class="art-bar-fill" x="212" y="130" width="68" height="10" rx="5"/>
+          <circle class="art-dot-accent" cx="216" cy="168" r="4.5"/>
+          <rect class="art-bar-fill" x="228" y="164" width="42" height="8" rx="4"/>
+          <rect class="art-inner-fill" x="212" y="196" width="68" height="42" rx="8"/>
+          <rect class="art-inner-fill" x="212" y="250" width="68" height="10" rx="5"/>
+          <rect x="192" y="106" width="108" height="184" rx="14"/>
+        </g>
+        <g class="art-server">
+          <rect x="332" y="106" width="108" height="184" rx="14"/>
+          <rect class="art-bar-fill" x="352" y="130" width="68" height="10" rx="5"/>
+          <circle class="art-dot-accent" cx="356" cy="168" r="4.5"/>
+          <rect class="art-bar-fill" x="368" y="164" width="42" height="8" rx="4"/>
+          <rect class="art-inner-fill" x="352" y="196" width="68" height="42" rx="8"/>
+          <rect class="art-inner-fill" x="352" y="250" width="68" height="10" rx="5"/>
+          <rect x="332" y="106" width="108" height="184" rx="14"/>
+        </g>
+        <g class="art-server">
+          <rect x="472" y="106" width="108" height="184" rx="14"/>
+          <rect class="art-bar-fill" x="492" y="130" width="68" height="10" rx="5"/>
+          <circle class="art-dot-accent" cx="496" cy="168" r="4.5"/>
+          <rect class="art-bar-fill" x="508" y="164" width="42" height="8" rx="4"/>
+          <rect class="art-inner-fill" x="492" y="196" width="68" height="42" rx="8"/>
+          <rect class="art-inner-fill" x="492" y="250" width="68" height="10" rx="5"/>
+          <rect x="472" y="106" width="108" height="184" rx="14"/>
+        </g>
+
+        <!-- 信号竖线 -->
+        <path class="art-circuit" d="M246 290v48M526 290v48"/>
+        <circle class="art-node" cx="246" cy="344" r="4"/>
+        <circle class="art-node" cx="526" cy="344" r="4"/>
+
+        <!-- 续期节点 ×4，接 Certbot 节点 -->
+        <path class="art-circuit" d="M580 268h30"/>
+        <g>
+          <circle class="art-halo" cx="646" cy="268" r="27"/>
+          <circle class="art-renew-fill" cx="646" cy="268" r="17"/>
+          <path class="art-renew-arrow" d="M646 257a11 11 0 1 1-7.8 18.4M638 268a3.2 3.2 0 1 0 0 .1M638.5 261l-.3 7 7-.3"/>
+        </g>
+        <g>
+          <circle class="art-halo" cx="756" cy="268" r="27"/>
+          <circle class="art-renew-fill" cx="756" cy="268" r="17"/>
+          <path class="art-renew-arrow" d="M756 257a11 11 0 1 1-7.8 18.4M748 268a3.2 3.2 0 1 0 0 .1M748.5 261l-.3 7 7-.3"/>
+        </g>
+        <g>
+          <circle class="art-halo" cx="866" cy="268" r="27"/>
+          <circle class="art-renew-fill" cx="866" cy="268" r="17"/>
+          <path class="art-renew-arrow" d="M866 257a11 11 0 1 1-7.8 18.4M858 268a3.2 3.2 0 1 0 0 .1M858.5 261l-.3 7 7-.3"/>
+        </g>
+        <g>
+          <circle class="art-halo" cx="976" cy="268" r="27"/>
+          <circle class="art-renew-fill" cx="976" cy="268" r="17"/>
+          <path class="art-renew-arrow" d="M976 257a11 11 0 1 1-7.8 18.4M968 268a3.2 3.2 0 1 0 0 .1M968.5 261l-.3 7 7-.3"/>
+        </g>
+
+        <!-- 终点证书卡 + 锁 -->
+        <path class="art-circuit" d="M993 268h54"/>
+        <circle class="art-halo" cx="1074" cy="268" r="58"/>
+        <g transform="translate(1074 268)">
+          <rect class="art-endcard" x="-44" y="-52" width="88" height="104" rx="12"/>
+          <g class="art-lock-accent">
+            <path d="M-11 6V-2a11 11 0 0 1 22 0v8"/>
+            <rect x="-19" y="6" width="38" height="28" rx="6"/>
+            <circle cx="0" cy="20" r="3.2" fill="var(--accent)" stroke="none"/>
+            <line x1="0" y1="23" x2="0" y2="28"/>
+          </g>
+          <rect class="art-bar-fill" x="-28" y="40" width="56" height="6" rx="3"/>
+        </g>
+      </svg>
+    </figure>
     <div class="band__scrim" aria-hidden="true"></div>
     <div class="shell band__inner">
       <p class="band__quote reveal">证书有效期很短，所以续期必须是自动的。</p>

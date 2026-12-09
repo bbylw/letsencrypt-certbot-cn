@@ -431,28 +431,69 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   margin: 0;
   pointer-events: none;
 }
-.hero__media img {
+.hero__media .hero-art {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 60% 50%;
-  opacity: 0.92;
-  -webkit-mask-image: linear-gradient(102deg, transparent 4%, rgba(0, 0, 0, 0.4) 30%, #000 66%);
-  mask-image: linear-gradient(102deg, transparent 4%, rgba(0, 0, 0, 0.4) 30%, #000 66%);
+  -webkit-mask-image: linear-gradient(102deg, transparent 2%, rgba(0, 0, 0, 0.55) 26%, #000 62%);
+  mask-image: linear-gradient(102deg, transparent 2%, rgba(0, 0, 0, 0.55) 26%, #000 62%);
 }
-/* 浅色主题下把深色插画反相成线稿，让它以墨线形式落在浅色页面上 */
-[data-theme="light"] .hero__media img {
-  opacity: 0.5;
-  filter: invert(1) hue-rotate(168deg) saturate(1.4) brightness(0.92) contrast(1.05);
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(102deg, transparent 14%, rgba(0, 0, 0, 0.5) 42%, #000 74%);
-  mask-image: linear-gradient(102deg, transparent 14%, rgba(0, 0, 0, 0.5) 42%, #000 74%);
+[data-theme="light"] .hero__media .hero-art {
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(102deg, transparent 10%, rgba(0, 0, 0, 0.55) 36%, #000 70%);
+  mask-image: linear-gradient(102deg, transparent 10%, rgba(0, 0, 0, 0.55) 36%, #000 70%);
 }
+
+
+/* ===== 内联 SVG 插画（随主题变量变色，替代旧位图） ===== */
+.hero-art, .band-art { width: 100%; height: 100%; overflow: visible; }
+.art-ring { fill: none; stroke: var(--line-strong); stroke-width: 1.2; opacity: 0.8; }
+.art-ring-dash { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 2 9; opacity: 0.7; }
+.art-orbit { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.art-node { fill: var(--text-3); }
+.art-node-accent { fill: var(--accent); }
+.art-dot-accent { fill: var(--accent); }
+.art-plus { stroke: var(--text-3); stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+.art-link { stroke: var(--line-strong); stroke-width: 1.3; stroke-dasharray: 2 6; fill: none; stroke-linecap: round; }
+.art-chip { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.3; }
+.art-chip-dot { fill: var(--text-3); }
+.art-chip-dot-accent { fill: var(--accent); }
+.art-card { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.3; }
+.art-card-inner { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.art-card-back { fill: color-mix(in oklab, var(--surface-2) 55%, transparent); stroke: var(--line); stroke-width: 1.3; }
+.art-card-back2 { fill: color-mix(in oklab, var(--surface-2) 75%, transparent); stroke: var(--line); stroke-width: 1.3; }
+.art-badge { fill: var(--accent-soft); stroke: var(--accent-line); stroke-width: 1.3; }
+.art-lock-accent { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art-bar { fill: var(--text-3); opacity: 0.75; }
+.art-bar-strong { fill: var(--text-2); }
+.art-bar-faint { fill: var(--text-3); opacity: 0.5; }
+.art-pill { fill: var(--accent-soft); stroke: var(--accent-line); stroke-width: 1.2; }
+.art-divider { stroke: var(--line); stroke-width: 1.2; }
+.art-field { fill: var(--page); stroke: var(--line-strong); stroke-width: 1.2; }
+.art-mono { fill: var(--text); font-family: var(--font-mono); letter-spacing: 0.01em; }
+.art-check-dot { fill: var(--accent-soft); stroke: var(--accent-line); stroke-width: 1.2; }
+.art-check { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.art-track { fill: var(--line); }
+.art-sign { fill: none; stroke: var(--text-3); stroke-width: 1.8; stroke-linecap: round; opacity: 0.75; }
+.art-ribbon { fill: var(--accent); opacity: 0.75; }
+.art-seal-inner { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.2; }
+.art-seal-check { fill: none; stroke: #ffffff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.art-server rect:first-child { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.3; }
+.art-server rect:last-child { fill: none; stroke: var(--line-strong); stroke-width: 1.3; }
+.art-bar-fill { fill: var(--text-2); }
+.art-inner-fill { fill: var(--line); }
+.art-timeline { stroke: var(--line-strong); stroke-width: 1.4; }
+.art-timeline-accent { stroke: url(#baAccent); stroke-width: 1.4; }
+.art-circuit { fill: none; stroke: var(--line-strong); stroke-width: 1.4; stroke-linecap: round; }
+.art-cal { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.art-halo { fill: none; stroke: var(--accent-line); stroke-width: 1.2; }
+.art-renew-fill { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.art-renew-arrow { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.art-endcard { fill: var(--surface); stroke: var(--accent-line); stroke-width: 1.4; }
 
 .hero__inner { position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__media img { animation: heroSettle 1.5s var(--ease) both; }
+  .hero__media .hero-art { animation: heroSettle 1.5s var(--ease) both; }
 }
 @keyframes heroSettle {
   from { transform: scale(1.05); }
@@ -583,7 +624,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
     .protocol__chip { animation: riseIn linear both; animation-timeline: --proto; animation-range: 70% 84%; }
     .protocol__wash { animation: fadeIn linear both; animation-timeline: --proto; animation-range: 20% 80%; }
     .protocol__inner { animation: settle linear both; animation-timeline: --proto; animation-range: 0% 100%; }
-    .band__media { animation: bandZoom linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    .band__media .band-art { animation: bandZoom linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   }
 }
 
@@ -869,9 +910,11 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   z-index: -2;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-  filter: brightness(1.5) saturate(1.15);
+  margin: 0;
+}
+.band__media .band-art {
+  width: 100%;
+  height: 100%;
 }
 .band__scrim {
   position: absolute;
@@ -899,7 +942,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 /* 浅色主题下 band 不反相成黑块：换成与 bento 同源的网格底纹 */
 [data-theme="light"] .band { background: var(--surface-2); }
-[data-theme="light"] .band__media { display: none; }
+[data-theme="light"] .band__media .band-art { opacity: 0.4; }
 [data-theme="light"] .band__scrim {
   background:
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -1183,13 +1226,12 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .shell { width: min(100% - 40px, var(--shell)); }
   .hero { min-height: auto; padding-block: 56px 72px; }
   .hero__media { width: 100%; inset: 0; }
-  .hero__media img {
-    object-position: 62% 50%;
-    opacity: 0.5;
+  .hero__media .hero-art {
+    opacity: 0.42;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 46%, #000 88%);
     mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 46%, #000 88%);
   }
-  [data-theme="light"] .hero__media img { opacity: 0.16; }
+  [data-theme="light"] .hero__media .hero-art { opacity: 0.22; }
   .hero__title { max-width: 100%; }
   .thanks { align-items: flex-start; }
   .thanks__brand { margin-left: 0; }

@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { defineConfig } from 'vite-plus';
 
-const PUBLIC_FILES = ['favicon.svg', 'og.png', 'hero-tls.webp', 'band-renewal.webp', 'CNAME'];
+const PUBLIC_FILES = ['favicon.svg', 'og.png', 'CNAME'];
 
 export default defineConfig({
   publicDir: false,
