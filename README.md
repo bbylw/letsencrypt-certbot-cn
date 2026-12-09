@@ -45,10 +45,19 @@ Certbot 应当直接在你的 Web 服务器上通过命令行运行，而不是�
 - 可与 Let's Encrypt CA 通信，也可选择性地与其他兼容 ACME 的服务通信。
 - 可获取域名验证（DV）证书。
 - 可吊销证书。
-- 支持 ECDSA（默认）与 RSA 证书私钥。
+- 支持 ECDSA（默认）与 RSA 证书私钥。5.11 起 ECDSA 默认曲线为 secp384r1（P-384）；如需 P-256，可用 `--elliptic-curve secp256r1` 指定。
 - 可选择安装 http → https 重定向，使你的站点实际上仅以 https 运行。
 - 完全自动化。
 - 配置变更会被记录，并且可以回滚。
+
+## 本地开发
+
+本项目使用 Vite+ 与 pnpm（最新版由根目录 `package.json` 的 `packageManager` 字段锁定）。
+
+- 安装依赖：`pnpm install`
+- 本地开发：`pnpm run dev`
+- 构建生产版：`pnpm run build`（输出到 `dist/`，GitHub Pages 工作流会自动部署）
+- 检查：`pnpm run check`
 
 ## 致谢
 

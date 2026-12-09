@@ -1,3 +1,5 @@
+import './style.css';
+
 (function () {
   'use strict';
 
@@ -6,7 +8,7 @@
 
   function setTheme(theme) {
     root.dataset.theme = theme;
-    try { localStorage.setItem('certbot-theme', theme); } catch (e) {}
+    try { localStorage.setItem('certbot-theme', theme); } catch {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7f8' : '#0b1219');
     var toggle = document.querySelector('[data-theme-toggle]');
@@ -237,7 +239,7 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         return ok;
-      } catch (e) {
+      } catch {
         return false;
       }
     }
