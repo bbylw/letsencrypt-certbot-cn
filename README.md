@@ -50,15 +50,6 @@ Certbot 应当直接在你的 Web 服务器上通过命令行运行，而不是�
 - 完全自动化。
 - 配置变更会被记录，并且可以回滚。
 
-## 本地开发
-
-本项目使用 Vite+ 与 pnpm（最新版由根目录 `package.json` 的 `packageManager` 字段锁定）。
-
-- 安装依赖：`pnpm install`
-- 本地开发：`pnpm run dev`
-- 构建生产版：`pnpm run build`（输出到 `dist/`，GitHub Pages 工作流会自动部署）
-- 检查：`pnpm run check`
-
 ## 致谢
 
 我们感谢以下机构捐赠的额度，帮助我们测试与开发 Certbot：
