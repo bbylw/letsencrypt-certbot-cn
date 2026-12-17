@@ -45,7 +45,7 @@ Certbot 应当直接在你的 Web 服务器上通过命令行运行，而不是�
 - 可与 Let's Encrypt CA 通信，也可选择性地与其他兼容 ACME 的服务通信。
 - 可获取域名验证（DV）证书。
 - 可吊销证书。
-- 支持 ECDSA（默认）与 RSA 证书私钥。5.11 起 ECDSA 默认曲线为 secp384r1（P-384）；如需 P-256，可用 `--elliptic-curve secp256r1` 指定。
+- 支持 ECDSA（默认）与 RSA 证书私钥。5.11 起 ECDSA 默认曲线为 secp384r1（P-384）；如需 P-256，可用 `--elliptic-curve secp256r1` 指定。5.12 起 `certbot certificates` 会显示证书的密钥强度。
 - 可选择安装 http → https 重定向，使你的站点实际上仅以 https 运行。
 - 完全自动化。
 - 配置变更会被记录，并且可以回滚。
